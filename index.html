@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teja Kumar | SharePoint Online Developer &amp; Power Platform Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(17, 24, 39, 0.72);
+      --surface-hover: rgba(30, 41, 59, 0.85);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-glow: rgba(56, 189, 248, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.14), transparent 40%);
+      background-attachment: fixed;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Glass Header */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #070b14 !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700 !important;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 56px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    h1 {
+      font-size: clamp(2.35rem, 5.2vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 1.12rem;
+      max-width: 680px;
+      margin-bottom: 30px;
+    }
+
+    .hero-subtitle strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #070b14;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-whatsapp {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      background: rgba(16, 185, 129, 0.22);
+    }
+
+    .btn-linkedin {
+      background: rgba(10, 102, 194, 0.16);
+      border: 1px solid rgba(10, 102, 194, 0.45);
+      color: #60a5fa;
+    }
+
+    .btn-linkedin:hover {
+      transform: translateY(-2px);
+      background: rgba(10, 102, 194, 0.28);
+      border-color: rgba(96, 165, 250, 0.7);
+    }
+
+    .btn-mail {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #fda4af;
+    }
+
+    .btn-mail:hover {
+      transform: translateY(-2px);
+      background: rgba(244, 63, 94, 0.24);
+      border-color: rgba(251, 113, 133, 0.7);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-glow);
+    }
+
+    /* HR Quick-Scan Metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .metric-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--text), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .metric-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 30px;
+    }
+
+    /* Why Hire Me Strip */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .highlight-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .highlight-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s, border-color 0.25s, background 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+      background: var(--surface-hover);
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .card-role {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .card ul li {
+      margin-bottom: 8px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: "→";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .skill-box h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .skill-box p {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    /* Experience */
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .timeline-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .timeline-date {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .timeline-sub {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .timeline-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Contact Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 20px;
+      padding: 44px 32px;
+      text-align: center;
+    }
+
+    .cta-banner h2 {
+      margin-bottom: 12px;
+    }
+
+    .cta-banner p {
+      color: #cbd5e1;
+      max-width: 620px;
+      margin: 0 auto 28px;
+      font-size: 1rem;
+    }
+
+    .cta-banner .btn-group {
+      justify-content: center;
+      margin-bottom: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 680px) {
+      .nav-links li:not(:last-child) {
+        display: none;
+      }
+      .hero {
+        padding: 56px 0 40px;
+      }
+      .cta-banner {
+        padding: 32px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">Teja Kumar <span></span></a>
+        <ul class="nav-links">
+          <li><a href="#highlights">Why Hire Me</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="tel:+917780206674" class="nav-cta">Call Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" style="border-top: none;">
+      <div class="status-badge">
+        <span class="pulse-dot"></span>
+        Open to work on Full-Time Roles &bull; Bengaluru &amp; Pan-India
+      </div>
+
+      <h1>
+        SharePoint Online &amp;<br />
+        <span class="gradient-text">Power Platform Developer.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        SharePoint Online and Microsoft Power Platform Developer with <strong>4+ years of hands-on experience</strong> in SharePoint Online development, Power Apps, Power Automate, and SharePoint Migration. Proficient in delivering end-to-end solutions that significantly enhance business productivity and operational efficiency across Microsoft 365 environments.
+      </p>
+
+      <div class="btn-group">
+        <a href="tel:+917780206674" class="btn btn-primary">📞 Call +91 7780206674</a>
+        <a href="https://wa.me/917780206674?text=Hi%20Teja,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20schedule%20a%20quick%20call." target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp Me</a>
+        <a href="TejaKumarReddy.D.pdf" class="btn btn-secondary" download>📄 Download Resume</a>
+        <a href="mailto:tejakumar0877@gmail.com" class="btn btn-mail">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          Email
+        </a>
+        <a href="https://www.linkedin.com/in/teja-kumar-a011b0450/" target="_blank" rel="noopener" class="btn btn-linkedin">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          LinkedIn
+        </a>
+      </div>
+
+      <!-- HR 5-Second Scan Stats -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value">4+ Yrs</div>
+          <div class="metric-label">SharePoint Online Developer &amp; Microsoft Power Platform Developer</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">3</div>
+          <div class="metric-label">Enterprise Client Projects</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">End-to-End</div>
+          <div class="metric-label">ShareGate, SPMT &amp; Metalogix</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">L2 / L3</div>
+          <div class="metric-label">SLA-Driven Production Support</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY HIRE ME -->
+    <section id="highlights">
+      <div class="section-eyebrow">Quick Summary for Recruiters</div>
+      <h2>What I Bring on Day One</h2>
+      <div class="highlights-grid">
+        <div class="highlight-card">
+          <h3>Power Platform Modernization</h3>
+          <p>Turn manual processes into responsive Canvas &amp; Model-Driven Apps, multi-level Power Automate approvals, and executive Power BI dashboards.</p>
+        </div>
+        <div class="highlight-card">
+          <h3>Low-Risk Migrations</h3>
+          <p>Full lifecycle migration from SharePoint 2010/2013/2016/2019 to Online—inventory, metadata &amp; permission mapping, pilot runs, cutover, and validation.</p>
+        </div>
+        <div class="highlight-card">
+          <h3>Reliable L2/L3 Support</h3>
+          <p>Proven track record managing incidents, service requests, RCA, and M365 access governance in ServiceNow and Jira against strict SLAs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-eyebrow">Proven Enterprise Delivery</div>
+      <h2>Selected Projects</h2>
+      <div class="projects-grid">
+
+        <article class="card">
+          <div>
+            <span class="card-badge">Project 01 &bull; Power Platform</span>
+            <h3>BNP Paribas Asset Management</h3>
+            <div class="card-role">SharePoint Online &amp; Power Platform Developer</div>
+            <p>Modernized collaboration and document management by replacing manual business processes with automated Microsoft 365 solutions.</p>
+            <ul>
+              <li>Built responsive Canvas Apps with galleries, filters, validations, collections, and reusable components using Power Fx.</li>
+              <li>Automated multi-level approvals, reminders, and task routing across Teams, Outlook, and Dataverse.</li>
+              <li>Delivered interactive Power BI dashboards tracking KPIs, request statuses, and operational performance.</li>
+            </ul>
+          </div>
+          <div class="tech-stack">
+            <span class="pill">Power Apps</span>
+            <span class="pill">Power Automate</span>
+            <span class="pill">Power BI</span>
+            <span class="pill">Dataverse</span>
+            <span class="pill">Power Fx</span>
+            <span class="pill">SharePoint Online</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">Project 02 &bull; Dev &amp; Support</span>
+            <h3>SharePoint Development, Support &amp; Automation</h3>
+            <div class="card-role">Developer &bull; Support Engineer</div>
+            <p>Led ongoing SharePoint Online customization, workflow automation, migrations, and SLA-bound production support.</p>
+            <ul>
+              <li>Customized modern sites, pages, lists, document libraries, views, site columns, and content types.</li>
+              <li>Resolved L2/L3 incidents and change requests via ServiceNow and Jira with thorough RCA.</li>
+              <li>Executed ShareGate &amp; SPMT migrations with metadata mapping, UAT coordination, and post-migration checks.</li>
+            </ul>
+          </div>
+          <div class="tech-stack">
+            <span class="pill">SharePoint Online</span>
+            <span class="pill">ShareGate</span>
+            <span class="pill">SPMT</span>
+            <span class="pill">ServiceNow</span>
+            <span class="pill">Jira</span>
+            <span class="pill">Power Fx</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">Project 03 &bull; Migration</span>
+            <h3>CCEP Intranet Migration &amp; Support</h3>
+            <div class="card-role">Migration Specialist &bull; SharePoint Developer</div>
+            <p>Supported enterprise intranet modernization from SharePoint On-Premises (2013/2016) to SharePoint Online.</p>
+            <ul>
+              <li>Conducted site inventory, readiness checks, pilot runs, incremental migrations, and production cutovers.</li>
+              <li>Resolved broken links, invalid characters, large files, missing metadata, and permission inconsistencies.</li>
+              <li>Validated item counts, document properties, M365 groups, and security permissions post-migration.</li>
+            </ul>
+          </div>
+          <div class="tech-stack">
+            <span class="pill">SharePoint 2013/2016</span>
+            <span class="pill">SharePoint Online</span>
+            <span class="pill">ShareGate</span>
+            <span class="pill">SPMT</span>
+            <span class="pill">Metalogix</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-eyebrow">Core Stack</div>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>SharePoint</h3>
+          <p>SharePoint Online, Server 2013/2016/2019, Sites, Site Collections, Lists, Document Libraries, Pages, Views, Content Types, Metadata, Permissions, Search, Workflows.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Power Platform</h3>
+          <p>Power Apps (Canvas &amp; Model-Driven), Power Fx, SharePoint-integrated Forms, Power Automate Approvals &amp; Routing, Power BI Dashboards, Dataverse exposure.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Migration</h3>
+          <p>ShareGate, SPMT, Metalogix Content Matrix, Content Inventory, Readiness Assessments, Metadata &amp; Permission Mapping, Pilot/Incremental Migrations, Cutover.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Development</h3>
+          <p>JavaScript, HTML5, CSS3, jQuery, REST API, CSOM/JSOM, SharePoint Framework (SPFx) exposure, PowerShell exposure.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Support &amp; Admin</h3>
+          <p>L2/L3 Production Support, M365 &amp; SharePoint Admin, ServiceNow, Jira, Incident &amp; Service-Request Management, RCA, SLA &amp; Access Governance.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Delivery &amp; Tools</h3>
+          <p>Requirements Analysis, Agile/Scrum, UAT, Azure DevOps, GitHub, Visual Studio, SharePoint Designer, Documentation, Knowledge Transfer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION -->
+    <section id="experience">
+      <div class="section-eyebrow">Career Timeline</div>
+      <h2>Experience &amp; Education</h2>
+
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <h3>Consultant &mdash; Cenit Technologies Pvt Ltd</h3>
+          <span class="timeline-date">Oct 2022 &ndash; Present</span>
+        </div>
+        <div class="timeline-sub">SharePoint Online &amp; Microsoft Power Platform</div>
+        <p>Over the past 4+ years, I’ve focused on helping businesses modernize their operations using SharePoint Online and the Microsoft Power Platform. From designing intuitive Canvas Apps integrated with SharePoint, Dataverse, and Microsoft Teams to automating multi-step approval workflows with Power Automate, I enjoy solving practical business problems with scalable tech. I also bring hands-on experience leading end-to-end migrations from SharePoint On-Premises to Online using ShareGate and SPMT—ensuring zero guesswork with post-migration validation, data integrity, and L2/L3 production support.</p>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <h3>Master of Computer Applications (MCA)</h3>
+          <span class="timeline-date">2020 &ndash; 2022</span>
+        </div>
+        <div class="timeline-sub">Madanapalle Institute of Technology and Science</div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="contact" style="border-top: none; padding-top: 24px;">
+      <div class="cta-banner">
+        <h2>Let's Talk About Your Role</h2>
+        <p>Available for discussions regarding SharePoint Online &amp; Power Platform roles across Bengaluru, Hyderabad, Mumbai, Pune, Kolkata, Gurugram, and Chennai.</p>
+        <div class="btn-group">
+          <a href="tel:+917780206674" class="btn btn-primary">📞 Call +91 7780206674</a>
+          <a href="https://wa.me/917780206674?text=Hi%20Teja,%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" class="btn btn-whatsapp">💬 Message on WhatsApp</a>
+          <a href="mailto:tejakumar0877@gmail.com" class="btn btn-mail">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            tejakumar0877@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/teja-kumar-a011b0450/" target="_blank" rel="noopener" class="btn btn-linkedin">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
